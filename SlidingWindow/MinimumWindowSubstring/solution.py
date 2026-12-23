@@ -12,10 +12,9 @@ def minWindow(s: str, t: str) -> str:
     left = 0
 
     for right in range(len(s)):
-        char = s[right]
-        windowMap[char] += 1
+        windowMap[s[right]] += 1
 
-        if char in targetWindow and windowMap[char] == targetWindow[char]:
+        if  s[right] in targetWindow and windowMap[s[right]] == targetWindow[s[right]]:
             formed += 1
 
         while formed == required:
@@ -23,12 +22,11 @@ def minWindow(s: str, t: str) -> str:
                 min_len = right - left + 1
                 start = left
 
-            left_char = s[left]
 
-            if left_char in targetWindow and windowMap[left_char] == targetWindow[left_char]:
+            if s[left] in targetWindow and windowMap[s[left]] == targetWindow[s[left]]:
                 formed -= 1
 
-            windowMap[left_char] -= 1
+            windowMap[s[left]] -= 1
             left += 1
 
     if min_len != float("inf"):
